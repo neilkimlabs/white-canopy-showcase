@@ -1,32 +1,32 @@
 # White Canopy
 
-흰 하늘다람쥐가 나뭇집에 편지 한 통을 배달하는 iPhone용 2D 게임 프로토타입입니다. 높은 가지에서는 계곡을 한 번에 활공하고, 아래 길에서는 굽은 가지를 거슬러 올라 몸을 돌린 뒤 다시 도약합니다.
+A tiny flying squirrel has one letter to deliver to an old oak. Leap onto the high branch to glide across the valley, or take the lower path, double back up a crooked branch, and jump across. White Canopy is a side-scrolling game prototype for iPhone.
 
-[![긴 꼬리를 펼치고 계곡을 건너는 하늘다람쥐](media/cover.jpg)](media/white-canopy-gameplay.mp4)
+[![A white flying squirrel glides between the treetops](media/cover.jpg)](media/white-canopy-gameplay.mp4)
 
-**[27초 플레이 영상 보기](media/white-canopy-gameplay.mp4)** · Mac 빌드에서 촬영한 두 경로
+**[Watch the 27-second gameplay demo](media/white-canopy-gameplay.mp4)** · Both routes, captured in the Mac build.
 
-### 데모에 담은 세 가지 선택
+### Design choices
 
-- **두 엄지로 조작합니다.** 왼손은 이동, 오른손은 점프입니다. 같은 버튼을 누르고 있으면 활공하고 놓으면 아래 가지로 내려갑니다.
-- **착지할 곳이 먼저 보입니다.** 생성형 AI로 만든 숲 원화를 원경·중경·가지·앞잎으로 나눴습니다. 먼 숲은 천천히 지나가고 발아래 가지와 받침 나무는 함께 움직입니다.
-- **한 숲길을 두 번 즐길 수 있습니다.** 첫 배달에서는 풍경 앞에 얼마든지 머물 수 있고, 도착한 뒤에는 같은 편지로 개인 기록에 도전할 수 있습니다.
+- **Two-thumb controls.** Steer with your left thumb and jump with your right. Hold the jump button to glide on the way down, then release to land on a lower branch.
+- **Readable landings.** The forest uses AI-generated artwork arranged in layers. Distant trees drift slowly across the screen. Each landing branch moves with the trunk that supports it, so you can pick your next foothold as you glide.
+- **A reason to fly again.** The first delivery has no time limit. Once the letter arrives, you can linger at the oak or try the same route again for a personal best.
 
-### 제작
+### How it was built
 
-Unity 6 · C# · Universal Render Pipeline(URP) · Unity 2D Physics · Xcode(iOS 빌드)
+Unity 6 · C# · Universal Render Pipeline (URP) · Unity 2D Physics · Xcode for iOS
 
-AI 에이전트로 원화 제작, 동선 구현, 플레이 화면 검토를 나누어 진행했습니다. 실제 빌드에서 각 경로의 입력을 반복 재생하며 반전 점프와 착지 판정을 다듬었습니다.
+AI agents helped create artwork, implement routes, and review captured gameplay. Replaying each route's inputs in the running game made it possible to refine the turn on the lower branch and check that the squirrel could land where the artwork suggested.
 
 <details>
-<summary>비공개 구현 구성</summary>
+<summary>Inside the private Unity project</summary>
 
-| 실제 소스 파일명 | 역할 |
+| Source file | Responsibility |
 |---|---|
-| `CanopyMotor.cs` | 이동, 점프, 활공과 지면 접촉 |
-| `CanopyTrialDepth.cs` | 카메라 이동에 따른 배경 시차 |
-| `CanopyDeliveryState.cs` | 배달 완료와 개인 최고 기록 |
+| `CanopyMotor.cs` | Movement, jumping, gliding, and ground contact |
+| `CanopyTrialDepth.cs` | Camera-relative parallax for the forest layers |
+| `CanopyDeliveryState.cs` | Delivery completion and personal best times |
 
-소스 코드와 원본 아트는 비공개로 보관합니다.
+The source code and original artwork are kept in a private repository.
 
 </details>
